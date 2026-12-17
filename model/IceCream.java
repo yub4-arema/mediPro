@@ -18,4 +18,7 @@ public class IceCream {
     public Color getColor() {
         return color;
     }
+    public boolean isValid() {
+        return name != null && !name.isBlank() && color != null;
+    }
 }

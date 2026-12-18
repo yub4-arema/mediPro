@@ -1,6 +1,5 @@
 package model;
 
-import java.awt.Color;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -25,7 +24,7 @@ public class Customer {
         List<IceCream> scoops = new ArrayList<>();
         for (int i = 0; i < scoopCount; i++) {
             IceCream.Taste taste = tastes[RANDOM.nextInt(tastes.length)];
-            scoops.add(new IceCream(taste, Color.WHITE));
+            scoops.add(new IceCream(taste));
         }
         return new Customer(new Product(
                 containers[RANDOM.nextInt(containers.length)],

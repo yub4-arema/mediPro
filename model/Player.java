@@ -30,18 +30,18 @@ public class Player {
     }
 
     // アイスを追加する（容器選択済み・トッピング未選択・最大数まで）
-    public boolean addIceCream(IceCream iceCream) {
-        if (iceCream == null || currentProduct == null) {
+    public boolean addIceCream(Taste taste) {
+        if (taste == null || currentProduct == null) {
             return false;
         }
         if (currentProduct.getTopping() != Topping.NONE) {
             return false;
         }
-        List<IceCream> scoops = new ArrayList<>(currentProduct.getScoops());
+        List<Taste> scoops = new ArrayList<>(currentProduct.getScoops());
         if (scoops.size() >= Product.MAX_SCOOPS) {
             return false;
         }
-        scoops.add(iceCream);
+        scoops.add(taste);
         currentProduct = new Product(currentProduct.getContainer(), scoops, Topping.NONE);
         return true;
     }

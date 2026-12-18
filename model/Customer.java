@@ -17,14 +17,14 @@ public class Customer {
     public static Customer createRandom() {
         Container[] containers = Container.values();
         Topping[] toppings = Topping.values();
-        IceCream.Taste[] tastes = IceCream.Taste.values();
+        Taste[] tastes = Taste.values();
 
         int scoopCount = Product.MIN_SCOOPS
                 + RANDOM.nextInt(Product.MAX_SCOOPS - Product.MIN_SCOOPS + 1);
-        List<IceCream> scoops = new ArrayList<>();
+        List<Taste> scoops = new ArrayList<>();
         for (int i = 0; i < scoopCount; i++) {
-            IceCream.Taste taste = tastes[RANDOM.nextInt(tastes.length)];
-            scoops.add(new IceCream(taste));
+            Taste taste = tastes[RANDOM.nextInt(tastes.length)];
+            scoops.add(taste);
         }
         return new Customer(new Product(
                 containers[RANDOM.nextInt(containers.length)],

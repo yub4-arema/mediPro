@@ -31,7 +31,7 @@ flowchart TD
     Java --> View["view/"]
     Java --> Ctrl["controller/"]
 
-    Model --> M1["IceCream"]
+    Model --> M1["Taste"]
     Model --> M2["Product"]
     Model --> M3["Customer"]
     Model --> M4["Player"]

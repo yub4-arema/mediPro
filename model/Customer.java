@@ -1,10 +1,35 @@
 package model;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+
 public class Customer {
+    private static final Random RANDOM = new Random();
+
     private final Product order;
 
     public Customer(Product order) {
         this.order = order;
+    }
+
+    // ランダムな注文を持つお客さんを作る
+    public static Customer createRandom() {
+        Container[] containers = Container.values();
+        Topping[] toppings = Topping.values();
+        Taste[] tastes = Taste.values();
+
+        int scoopCount = Product.MIN_SCOOPS
+                + RANDOM.nextInt(Product.MAX_SCOOPS - Product.MIN_SCOOPS + 1);
+        List<Taste> scoops = new ArrayList<>();
+        for (int i = 0; i < scoopCount; i++) {
+            Taste taste = tastes[RANDOM.nextInt(tastes.length)];
+            scoops.add(taste);
+        }
+        return new Customer(new Product(
+                containers[RANDOM.nextInt(containers.length)],
+                scoops,
+                toppings[RANDOM.nextInt(toppings.length)]));
     }
 
     public Product getOrder() {
@@ -12,9 +37,6 @@ public class Customer {
     }
 
     public boolean matches(Product servedProduct) {
-        if (order == null || servedProduct == null) {
-            return false;
-        }
-        return order.equals(servedProduct);
+        return servedProduct != null && order.equals(servedProduct);
     }
 }

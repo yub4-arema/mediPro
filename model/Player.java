@@ -5,15 +5,8 @@ import java.util.List;
 
 public class Player {
 
-    private static final int MAX_SCOOPS = 3;
-
     private int servedCount;
     private Product currentProduct;
-
-    public Player() {
-        servedCount = 0;
-        currentProduct = null;
-    }
 
     public void addServedCount() {
         servedCount++;
@@ -27,54 +20,45 @@ public class Player {
         return currentProduct;
     }
 
-    // 容器を選択する（作成中の商品が空のときのみ受け付ける）
-    public boolean selectContainer(String container) {
-        if (container == null || container.isBlank() || currentProduct != null) {
+    // 容器を選択する（作成中の商品が空のときのみ）
+    public boolean selectContainer(Container container) {
+        if (container == null || currentProduct != null) {
             return false;
         }
-        currentProduct = new Product(container, new ArrayList<>(), null);
+        currentProduct = new Product(container, List.of(), Topping.NONE);
         return true;
     }
 
-    // アイスを追加する（容器選択済み・トッピング未選択・最大3個まで）
-    public boolean addIceCream(IceCream iceCream) {
-        if (iceCream == null || currentProduct == null) {
+    // アイスを追加する（容器選択済み・トッピング未選択・最大数まで）
+    public boolean addIceCream(Taste taste) {
+        if (taste == null || currentProduct == null) {
             return false;
         }
-        if (currentProduct.getTopping() != null) {
+        if (currentProduct.getTopping() != Topping.NONE) {
             return false;
         }
-        List<IceCream> currentScoops = currentProduct.getScoops();
-        if (currentScoops.size() >= MAX_SCOOPS) {
+        List<Taste> scoops = new ArrayList<>(currentProduct.getScoops());
+        if (scoops.size() >= Product.MAX_SCOOPS) {
             return false;
         }
-        List<IceCream> updatedScoops = new ArrayList<>(currentScoops);
-        updatedScoops.add(iceCream);
-        currentProduct = new Product(
-                currentProduct.getContainer(),
-                updatedScoops,
-                currentProduct.getTopping()
-        );
+        scoops.add(taste);
+        currentProduct = new Product(currentProduct.getContainer(), scoops, Topping.NONE);
         return true;
     }
 
-    // トッピングを追加する（容器選択済み・アイス1個以上・トッピング未選択のときのみ）
-    public boolean addTopping(String topping) {
-        if (topping == null || topping.isBlank() || currentProduct == null) {
+    // トッピングを追加する（アイス 1 個以上・トッピング未選択のときのみ）
+    public boolean addTopping(Topping topping) {
+        if (topping == null || topping == Topping.NONE || currentProduct == null) {
             return false;
         }
-        if (currentProduct.getScoops().isEmpty() || currentProduct.getTopping() != null) {
+        if (!currentProduct.canServe() || currentProduct.getTopping() != Topping.NONE) {
             return false;
         }
-        currentProduct = new Product(
-                currentProduct.getContainer(),
-                currentProduct.getScoops(),
-                topping
-        );
+        currentProduct = new Product(currentProduct.getContainer(), currentProduct.getScoops(), topping);
         return true;
     }
 
-    // 作成中の商品だけをクリアする（受け渡し後など）
+    // 作成中の商品だけをクリアする
     public void clearCurrentProduct() {
         currentProduct = null;
     }

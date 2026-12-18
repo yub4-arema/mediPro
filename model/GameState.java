@@ -21,7 +21,6 @@ public class GameState {
     // 現在のお客さん
     private Customer currentCustomer;
 
-    // コンストラクタ
     public GameState() {
         reset();
     }
@@ -57,27 +56,22 @@ public class GameState {
         this.currentCustomer = nextCustomer;
     }
 
-    // 現在のお客さんを取得
     public Customer getCurrentCustomer() {
         return currentCustomer;
     }
 
-    // 残り時間を取得
     public int getRemainingTime() {
         return remainingTime;
     }
 
-    // 現在のフェーズを取得
     public Phase getPhase() {
         return phase;
     }
 
-    // ゲーム中かどうかを取得
     public boolean isPlaying() {
         return phase == Phase.PLAYING;
     }
 
-    // 終了（リザルト状態）かどうかを取得
     public boolean isResult() {
         return phase == Phase.RESULT;
     }

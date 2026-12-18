@@ -1,24 +1,28 @@
 package model;
 
 import java.awt.Color;
+import java.util.Objects;
 
 public class IceCream {
-    private final String name;
-    private final Color color;
 
-    public IceCream(String name, Color color) {
-        this.name = name;
-        this.color = color;
+    public enum Taste {
+        CHOCO,
+        VANILLA
     }
 
-    public String getName() {
-        return name;
+    private final Taste taste;
+    private final Color color;
+
+    public IceCream(Taste taste, Color color) {
+        this.taste = Objects.requireNonNull(taste, "taste");
+        this.color = Objects.requireNonNull(color, "color");
+    }
+
+    public Taste getTaste() {
+        return taste;
     }
 
     public Color getColor() {
         return color;
-    }
-    public boolean isValid() {
-        return name != null && !name.isBlank() && color != null;
     }
 }

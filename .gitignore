@@ -1,0 +1,29 @@
+# Java コンパイル生成物・ビルド出力
+*.class
+*.jar
+*.war
+*.ear
+bin/
+out/
+build/
+target/
+
+# ログファイル
+*.log
+
+# VS Code
+.vscode/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# Eclipse
+.project
+.classpath
+.settings/
+
+# OS 一時ファイル
+.DS_Store
+Thumbs.db
+Desktop.ini

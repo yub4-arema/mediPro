@@ -1,7 +1,6 @@
 package model;
 
 import java.awt.Color;
-import java.util.Objects;
 
 public class IceCream {
 
@@ -14,8 +13,8 @@ public class IceCream {
     private final Color color;
 
     public IceCream(Taste taste, Color color) {
-        this.taste = Objects.requireNonNull(taste, "taste");
-        this.color = Objects.requireNonNull(color, "color");
+        this.taste = taste;
+        this.color = color;
     }
 
     public Taste getTaste() {

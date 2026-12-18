@@ -17,11 +17,7 @@ public class Product {
 
     // topping が null のときは NONE として扱う
     public Product(Container container, List<IceCream> scoops, Topping topping) {
-        this.container = Objects.requireNonNull(container, "container");
-        Objects.requireNonNull(scoops, "scoops");
-        if (scoops.size() > MAX_SCOOPS) {
-            throw new IllegalArgumentException("scoops must be at most " + MAX_SCOOPS);
-        }
+        this.container = container;
         this.scoops = List.copyOf(scoops);
         this.topping = topping == null ? Topping.NONE : topping;
     }
@@ -63,10 +59,5 @@ public class Product {
         return container == other.container
                 && topping == other.topping
                 && sortedTastes().equals(other.sortedTastes());
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(container, topping, sortedTastes());
     }
 }
